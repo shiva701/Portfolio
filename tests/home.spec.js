@@ -49,6 +49,10 @@ test.describe('Hero', () => {
 
   test('all images on the page load successfully', async ({ page }) => {
     await page.goto('/');
+    // Lazy images only load near the viewport, so bring each one into view first.
+    for (const img of await page.locator('img:visible').all()) {
+      await img.scrollIntoViewIfNeeded();
+    }
     await page.waitForLoadState('networkidle');
     const broken = await page.$$eval('img', (imgs) =>
       imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.src),
@@ -139,10 +143,14 @@ test.describe('Featured work', () => {
 });
 
 test.describe('Projects', () => {
-  test('lists both projects with live and source links', async ({ page }) => {
+  test('lists all projects with live and source links', async ({ page }) => {
     await page.goto('/');
     const section = page.locator('#projects');
-    await expect(section.locator('h3')).toHaveText(['Pomodoro Focus Timer', 'TextUtils']);
+    await expect(section.locator('h3')).toHaveText([
+      'Pomodoro Focus Timer',
+      'TextUtils',
+      'RAG Product Support Bot',
+    ]);
     for (const [name, live, source] of [
       [
         'Pomodoro Focus Timer',
@@ -163,6 +171,28 @@ test.describe('Projects', () => {
         source,
       );
     }
+  });
+
+  test('each project card shows a loaded screenshot', async ({ page }) => {
+    await page.goto('/');
+    const imgs = page.locator('#projects .project-card__img');
+    await expect(imgs).toHaveCount(3);
+    for (const img of await imgs.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveAttribute('alt', /^Screenshot of /);
+      await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+  });
+
+  test('a project without a live demo shows only its source link', async ({ page }) => {
+    await page.goto('/');
+    const section = page.locator('#projects');
+    const name = 'RAG Product Support Bot';
+    await expect(section.getByRole('link', { name: `Live demo of ${name}` })).toHaveCount(0);
+    await expect(section.getByRole('link', { name: `Source code of ${name}` })).toHaveAttribute(
+      'href',
+      'https://github.com/shiva701/rag-product-support-bot',
+    );
   });
 });
 
@@ -255,6 +285,17 @@ test.describe('Skills & education', () => {
     await expect(edu).toContainText('Harcourt Butler Technological Institute');
     await expect(edu).toContainText('Graduate Teaching Assistant');
     await expect(edu).toContainText('Data Structures and Algorithms · Jan 2022 - May 2023');
+  });
+
+  test('shows each school logo', async ({ page }) => {
+    await page.goto('/');
+    const edu = page.locator('#education');
+    for (const school of ['George Mason University', 'Harcourt Butler Technological Institute']) {
+      const logo = edu.getByRole('img', { name: `${school} logo` });
+      await logo.scrollIntoViewIfNeeded();
+      await expect(logo).toBeVisible();
+      await expect.poll(() => logo.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
   });
 
   test('opens the GMU award certificate in a viewer', async ({ page }) => {

@@ -1,5 +1,4 @@
 import { projects } from '../data.js';
-import Art from './Art.jsx';
 import { ArrowUpRight } from './Icons.jsx';
 
 export default function Projects() {
@@ -9,18 +8,23 @@ export default function Projects() {
         <span className="eyebrow">Side projects</span>
         <h2 className="h2">Projects</h2>
       </div>
-      <div className="projects__grid">
+      <div className="projects__grid" style={{ '--project-count': projects.length }}>
         {projects.map((p) => (
           <article key={p.title} className="skill-card project-card">
             <a
-              href={p.live}
+              href={p.live ?? p.source}
               target="_blank"
               rel="noopener noreferrer"
               className="skill-card__media"
               aria-label={`Open ${p.title}`}
               tabIndex={-1}
             >
-              <Art variant={p.art} />
+              <img
+                src={p.image}
+                alt={`Screenshot of ${p.title}`}
+                className="project-card__img"
+                loading="lazy"
+              />
               <span className="skill-card__label">{p.title}</span>
             </a>
             <div className="project-card__body">
@@ -34,15 +38,17 @@ export default function Projects() {
                 ))}
               </div>
               <div className="project-card__links">
-                <a
-                  href={p.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline"
-                  aria-label={`Live demo of ${p.title}`}
-                >
-                  Live demo <ArrowUpRight size={12} />
-                </a>
+                {p.live && (
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline"
+                    aria-label={`Live demo of ${p.title}`}
+                  >
+                    Live demo <ArrowUpRight size={12} />
+                  </a>
+                )}
                 <a
                   href={p.source}
                   target="_blank"

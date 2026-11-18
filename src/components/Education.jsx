@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { education } from '../data.js';
-import Art from './Art.jsx';
 import { Plus } from './Icons.jsx';
 
 const block = (e) => e.preventDefault();
@@ -65,8 +64,16 @@ export default function Education() {
       <div className="edu__grid">
         {education.map((e) => (
           <article key={e.school} className="edu-card">
-            <div className="edu-card__media">
-              <Art variant={e.art} />
+            <div
+              className="edu-card__media"
+              style={e.logoBg ? { background: e.logoBg } : undefined}
+            >
+              <img
+                src={e.logo}
+                alt={`${e.school} logo`}
+                className="edu-card__logo"
+                loading="lazy"
+              />
             </div>
             <div className="edu-card__body">
               <div className="edu-card__meta">

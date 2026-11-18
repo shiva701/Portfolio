@@ -77,7 +77,7 @@ export const projects = [
     tags: ['React', 'Vite', 'JavaScript', 'Playwright', 'GitHub Pages'],
     live: 'https://shiva701.github.io/Pomodoro/',
     source: 'https://github.com/shiva701/Pomodoro',
-    art: 'clay',
+    image: `${import.meta.env.BASE_URL}projects/pomodoro.jpg`,
   },
   {
     title: 'TextUtils',
@@ -85,7 +85,14 @@ export const projects = [
     tags: ['React', 'JavaScript', 'Bootstrap', 'GitHub Pages'],
     live: 'https://shiva701.github.io/textutils/',
     source: 'https://github.com/shiva701/textutils',
-    art: 'sage',
+    image: `${import.meta.env.BASE_URL}projects/textutils.jpg`,
+  },
+  {
+    title: 'RAG Product Support Bot',
+    desc: 'A local multi-agent RAG support bot where a router agent sends each question to a per-product agent that answers only from its own docs, cites sources, and escalates or falls back when the docs fall short.',
+    tags: ['Python', 'LangGraph', 'RAG', 'Ollama', 'FastAPI', 'React'],
+    source: 'https://github.com/shiva701/rag-product-support-bot',
+    image: `${import.meta.env.BASE_URL}projects/rag-support-bot.jpg`,
   },
 ];
 
@@ -276,7 +283,8 @@ export const education = [
     detail: 'GPA 3.93',
     period: 'Aug 2021 - May 2023',
     place: 'Fairfax, VA',
-    art: 'lilac',
+    logo: `${import.meta.env.BASE_URL}gmu_logo.jpg`,
+    logoBg: '#005339',
     roles: [
       {
         title: 'Graduate Teaching Assistant',
@@ -298,7 +306,8 @@ export const education = [
     detail: 'GPA 3.8',
     period: 'Aug 2014 - Jun 2018',
     place: 'Kanpur, India',
-    art: 'clay',
+    logo: `${import.meta.env.BASE_URL}hbti_logo.png`,
+    logoBg: '#ffffff',
     awards: [
       {
         title: 'General Quiz, 3rd Place',
