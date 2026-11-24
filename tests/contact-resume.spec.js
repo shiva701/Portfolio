@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
-const EMAIL = 'shiva27295@gmail.com';
+const EMAIL = 'shuklashiva0227@gmail.com';
 const PHONE = '(703) 364-9625';
 
 test.describe('Contact section', () => {

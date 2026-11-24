@@ -204,9 +204,9 @@ test.describe('Experience accordion', () => {
     await expect(rows.nth(0)).toContainText('Software Engineer Specialist');
     await expect(rows.nth(1)).toContainText('Associate Software Engineer');
     await expect(rows.nth(2)).toContainText('Senior Software Engineer');
-    await expect(rows.nth(2)).toContainText('Oct 2020 - Aug 2021');
+    await expect(rows.nth(2)).toContainText('Oct 01 2020 - Aug 06 2021');
     await expect(rows.nth(3)).toContainText('Software Engineer');
-    await expect(rows.nth(3)).toContainText('Jul 2018 - Sep 2020');
+    await expect(rows.nth(3)).toContainText('Jul 05 2018 - Sep 30 2020');
   });
 
   test('groups roles under each company with an overall timeline', async ({ page }) => {
@@ -216,13 +216,13 @@ test.describe('Experience accordion', () => {
 
     const ptc = companies.nth(0);
     await expect(ptc.locator('.exp__company-head')).toContainText('PTC Inc.');
-    await expect(ptc.locator('.exp__company-head')).toContainText('Aug 2023 - Oct 2026');
+    await expect(ptc.locator('.exp__company-head')).toContainText('Aug 28 2023 - Nov 20 2026');
     await expect(ptc.locator('.exp__row')).toHaveCount(2);
 
     const gl = companies.nth(1);
     const head = gl.locator('.exp__company-head');
     await expect(head).toContainText('GlobalLogic');
-    await expect(head).toContainText('Jul 2018 - Aug 2021');
+    await expect(head).toContainText('Jul 05 2018 - Aug 06 2021');
     await expect(head).toContainText('3 yrs 2 mos');
     await expect(head).not.toContainText('roles');
     await expect(page.locator('#experience .round-btn')).toHaveCount(0);

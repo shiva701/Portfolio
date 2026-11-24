@@ -21,7 +21,7 @@ export default defineConfig({
     {
       name: 'mobile',
       testMatch: /mobile\.spec\.js/,
-      use: { ...devices['Pixel 7'] },
+      use: { ...devices['Pixel 10'] },
     },
     {
       name: 'samsung',
@@ -31,7 +31,7 @@ export default defineConfig({
     {
       name: 'iphone',
       testMatch: /mobile\.spec\.js/,
-      use: { ...devices['iPhone 15'] },
+      use: { ...devices['iPhone 17'] },
     },
   ],
   webServer: {

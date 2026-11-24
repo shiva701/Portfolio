@@ -52,7 +52,7 @@ test.describe('Mobile layout', () => {
     await page.goto('/');
     await expect(page.getByRole('img', { name: 'Portrait of Shiva Shukla' })).toBeVisible();
     await page.locator('#contact').scrollIntoViewIfNeeded();
-    await expect(page.locator('#contact')).toContainText('shiva27295@gmail.com');
+    await expect(page.locator('#contact')).toContainText('shuklashiva0227@gmail.com');
     await expect(page.locator('#contact')).toContainText('(703) 364-9625');
   });
 });

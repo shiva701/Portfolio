@@ -4,18 +4,26 @@ import { ArrowUpRight } from './Icons.jsx';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// "Jul 2018" -> months since year 0, so ranges can be compared and measured.
-const toMonth = (s) => {
-  const [m, y] = s.trim().split(/\s+/);
-  return Number(y) * 12 + MONTHS.indexOf(m);
+// "Jul 05 2018" -> { month, day } where month counts months since year 0, so
+// dates can be compared (via key) and measured.
+const toDate = (s) => {
+  const [m, d, y] = s.trim().split(/\s+/);
+  const month = Number(y) * 12 + MONTHS.indexOf(m);
+  const day = Number(d);
+  return { month, day, key: month * 100 + day };
 };
-const fromMonth = (n) => `${MONTHS[n % 12]} ${Math.floor(n / 12)}`;
+// { month, day } -> "Feb 01 2026"
+const formatDate = ({ month, day }) =>
+  `${MONTHS[month % 12]} ${String(day).padStart(2, '0')} ${Math.floor(month / 12)}`;
+const formatRange = (start, end) => `${formatDate(start)} - ${formatDate(end)}`;
 const parsePeriod = (p) => {
   const [start, end] = p.split(/\s+-\s+/);
-  return { start: toMonth(start), end: toMonth(end) };
+  return { start: toDate(start), end: toDate(end) };
 };
 const duration = (start, end) => {
-  const total = end - start + 1; // inclusive of both months
+  // Whole months between the dates, plus one for any leftover partial month
+  // (end date is inclusive), e.g. Oct 01 2020 - Aug 06 2021 -> 11 mos.
+  const total = end.month - start.month + (end.day >= start.day ? 1 : 0);
   const y = Math.floor(total / 12);
   const m = total % 12;
   return [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`]
@@ -34,11 +42,15 @@ const companies = experience
     return acc;
   }, [])
   .map((c) => {
-    const start = Math.min(...c.roles.map((r) => r.start));
-    const end = Math.max(...c.roles.map((r) => r.end));
+    const byKey = (a, b) => a.key - b.key;
+    const start = c.roles.map((r) => r.start).sort(byKey)[0];
+    const end = c.roles
+      .map((r) => r.end)
+      .sort(byKey)
+      .at(-1);
     return {
       ...c,
-      period: `${fromMonth(start)} - ${fromMonth(end)}`,
+      period: formatRange(start, end),
       tenure: duration(start, end),
     };
   });
@@ -95,7 +107,7 @@ export default function Experience() {
                       <div className="exp__who">
                         <h4>{r.title}</h4>
                         <span className="tiny muted">
-                          {r.period} · {duration(r.start, r.end)}
+                          {formatRange(r.start, r.end)} · {duration(r.start, r.end)}
                           {promoted && <span className="exp__promoted">Promoted</span>}
                         </span>
                       </div>

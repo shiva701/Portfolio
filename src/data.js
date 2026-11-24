@@ -7,7 +7,7 @@ export const profile = {
   location: 'King of Prussia, PA',
   phone: '(703) 364-9625',
   phoneHref: 'tel:+17033649625',
-  email: 'shiva27295@gmail.com',
+  email: 'shuklashiva0227@gmail.com',
   linkedin: 'https://linkedin.com/in/shivashuklagmu',
   github: 'https://github.com/shiva701',
   resume: `${import.meta.env.BASE_URL}Shiva_Shukla_Resume.pdf`,
@@ -100,7 +100,7 @@ export const experience = [
   {
     company: 'PTC Inc.',
     title: 'Software Engineer Specialist',
-    period: 'Feb 2026 - Oct 2026',
+    period: 'Feb 01 2026 - Nov 20 2026',
     summary:
       'Full-stack with Python, Java, TypeScript, Lit, Azure and SQL. Building AI agent infrastructure.',
     tags: ['Python', 'Azure', 'MCP', 'AI Agents', 'OpenTelemetry', 'Redis'],
@@ -115,7 +115,7 @@ export const experience = [
   {
     company: 'PTC Inc.',
     title: 'Associate Software Engineer',
-    period: 'Aug 2023 - Jan 2026',
+    period: 'Aug 28 2023 - Jan 31 2026',
     summary:
       'Worked on a manufacturing production management tool and built the Requirement Assistant AI tool end to end, from web components to Backend services using OpenAI LLMs.',
     tags: ['Java', 'Lit', 'TypeScript', 'FastAPI', 'LLM', 'LangChain', 'SaaS'],
@@ -138,7 +138,7 @@ export const experience = [
   {
     company: 'GlobalLogic',
     title: 'Senior Software Engineer',
-    period: 'Oct 2020 - Aug 2021',
+    period: 'Oct 01 2020 - Aug 06 2021',
     summary:
       'Led event-driven messaging with Kafka, shaped Agile stories with clients and architects, and mentored a team of six.',
     tags: ['Java', 'Spring WebFlux', 'Kafka', 'Spring Cloud', 'Agile'],
@@ -152,7 +152,7 @@ export const experience = [
   {
     company: 'GlobalLogic',
     title: 'Software Engineer',
-    period: 'Jul 2018 - Sep 2020',
+    period: 'Jul 05 2018 - Sep 30 2020',
     summary:
       'Backend engineer for a learning platform, building reactive REST APIs with Java, Spring Boot and NoSQL.',
     tags: ['Java', 'Spring Boot', 'Spring WebFlux', 'Couchbase', 'Microservices', 'REST'],
@@ -281,7 +281,7 @@ export const education = [
     school: 'George Mason University',
     degree: 'Master of Science, Computer Science',
     detail: 'GPA 3.93',
-    period: 'Aug 2021 - May 2023',
+    period: 'Aug 23 2021 - May 19 2023',
     place: 'Fairfax, VA',
     logo: `${import.meta.env.BASE_URL}gmu_logo.jpg`,
     logoBg: '#005339',
@@ -304,7 +304,7 @@ export const education = [
     school: 'Harcourt Butler Technological Institute',
     degree: 'Bachelor of Technology, Information Technology',
     detail: 'GPA 3.8',
-    period: 'Aug 2014 - Jun 2018',
+    period: 'Aug 04 2014 - Jun 30 2018',
     place: 'Kanpur, India',
     logo: `${import.meta.env.BASE_URL}hbti_logo.png`,
     logoBg: '#ffffff',
