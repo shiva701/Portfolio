@@ -8,6 +8,7 @@ export const profile = {
   phone: '(703) 364-9625',
   phoneHref: 'tel:+17033649625',
   email: 'shuklashiva0227@gmail.com',
+  altEmail: 'shiva27295@gmail.com',
   linkedin: 'https://linkedin.com/in/shivashuklagmu',
   github: 'https://github.com/shiva701',
   resume: `${import.meta.env.BASE_URL}Shiva_Shukla_Resume.pdf`,

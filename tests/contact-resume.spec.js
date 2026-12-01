@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 const EMAIL = 'shuklashiva0227@gmail.com';
+const ALT_EMAIL = 'shiva27295@gmail.com';
 const PHONE = '(703) 364-9625';
 
 test.describe('Contact section', () => {
@@ -9,12 +10,17 @@ test.describe('Contact section', () => {
     await page.goto('/');
     const contact = page.locator('#contact');
     await expect(contact).toContainText(EMAIL);
+    await expect(contact).toContainText(ALT_EMAIL);
     await expect(contact).toContainText(PHONE);
     await expect(contact).toContainText('King of Prussia, PA');
 
     await expect(contact.getByRole('link', { name: new RegExp(EMAIL) })).toHaveAttribute(
       'href',
       `mailto:${EMAIL}`,
+    );
+    await expect(contact.getByRole('link', { name: new RegExp(ALT_EMAIL) })).toHaveAttribute(
+      'href',
+      `mailto:${ALT_EMAIL}`,
     );
     await expect(contact.getByRole('link', { name: /703/ })).toHaveAttribute(
       'href',
@@ -45,6 +51,10 @@ test.describe('Contact section', () => {
     await expect(footer.getByRole('link', { name: EMAIL })).toHaveAttribute(
       'href',
       `mailto:${EMAIL}`,
+    );
+    await expect(footer.getByRole('link', { name: ALT_EMAIL })).toHaveAttribute(
+      'href',
+      `mailto:${ALT_EMAIL}`,
     );
     await expect(footer.getByRole('link', { name: PHONE })).toHaveAttribute(
       'href',

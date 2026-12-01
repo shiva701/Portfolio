@@ -18,6 +18,9 @@ export default function Footer() {
         <a href={`mailto:${profile.email}`} className="footer__email">
           {profile.email}
         </a>
+        <a href={`mailto:${profile.altEmail}`} className="footer__email">
+          {profile.altEmail}
+        </a>
         <a href={profile.phoneHref} className="footer__phone">
           {profile.phone}
         </a>

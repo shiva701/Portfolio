@@ -4,6 +4,12 @@ import { ArrowUpRight, Download, GitHub, LinkedIn, Mail, Phone, Pin } from './Ic
 export default function Contact() {
   const items = [
     { icon: <Mail />, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+    {
+      icon: <Mail />,
+      label: 'Alternate Email',
+      value: profile.altEmail,
+      href: `mailto:${profile.altEmail}`,
+    },
     { icon: <Phone />, label: 'Phone', value: profile.phone, href: profile.phoneHref },
     {
       icon: <LinkedIn />,
