@@ -111,7 +111,7 @@ test.describe('About', () => {
     await page.goto('/');
     const about = page.locator('#about');
     await expect(about).toContainText('6+ years of experience');
-    await expect(about).toContainText('22%');
+    await expect(about).toContainText('21%');
     await expect(about).toContainText('INCOSE');
     const thumb = about.getByRole('link', { name: 'LinkedIn profile' });
     await expect(thumb).toHaveAttribute('href', 'https://linkedin.com/in/shivashuklagmu');
@@ -239,9 +239,7 @@ test.describe('Experience accordion', () => {
     await page.goto('/');
     const first = page.locator('.exp__summary').first();
     await expect(first).toHaveAttribute('aria-expanded', 'true');
-    await expect(
-      page.getByText('FastMCP gateway that exposes registered agent tools'),
-    ).toBeVisible();
+    await expect(page.getByText('Python MCP gateway on Azure with FastMCP')).toBeVisible();
   });
 
   test('clicking a role expands it and collapses the others', async ({ page }) => {
@@ -251,10 +249,8 @@ test.describe('Experience accordion', () => {
 
     await expect(toggles.nth(2)).toHaveAttribute('aria-expanded', 'true');
     await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByText('Kafka with the Spring Cloud Streams API')).toBeVisible();
-    await expect(
-      page.getByText('FastMCP gateway that exposes registered agent tools'),
-    ).toBeHidden();
+    await expect(page.getByText('Kafka messaging with Spring Cloud Stream')).toBeVisible();
+    await expect(page.getByText('Python MCP gateway on Azure with FastMCP')).toBeHidden();
   });
 
   test('clicking the open role collapses it', async ({ page }) => {
@@ -262,9 +258,7 @@ test.describe('Experience accordion', () => {
     const first = page.locator('.exp__summary').first();
     await first.click();
     await expect(first).toHaveAttribute('aria-expanded', 'false');
-    await expect(
-      page.getByText('FastMCP gateway that exposes registered agent tools'),
-    ).toBeHidden();
+    await expect(page.getByText('Python MCP gateway on Azure with FastMCP')).toBeHidden();
   });
 });
 

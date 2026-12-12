@@ -38,9 +38,9 @@ export const about = {
     'I ship through CI/CD with GitHub Actions, GitLab, Jenkins, Helm, Terraform and Azure Kubernetes, working closely with Agile teams from design to deployment.',
   ],
   stat: {
-    value: '22%',
+    value: '21%',
     label:
-      'Higher F1 score on a LangChain + OpenAI app that analyzes and rewrites requirements per INCOSE standards, with 25% lower token costs',
+      'Higher F1 score on a LangChain + OpenAI app that analyzes and rewrites requirements per INCOSE standards, with 15% lower token costs',
   },
 };
 
@@ -54,7 +54,7 @@ export const featuredWork = [
   {
     title: 'Requirement Assistant AI Tool',
     tag: 'Java · Lit · TypeScript · FastAPI · LLM',
-    desc: 'Spring Boot plugin and WAI-ARIA web components connecting users to LLM services. 25% higher throughput.',
+    desc: 'Spring Boot plugin and WAI-ARIA web components connecting users to LLM services, serving 1,000+ users daily.',
     art: 'sand',
   },
   {
@@ -66,7 +66,7 @@ export const featuredWork = [
   {
     title: 'Reactive Learning Platform APIs',
     tag: 'WebFlux · Kafka',
-    desc: 'Reactive REST APIs on Couchbase with Kafka retries. Microservices 30% more reliable.',
+    desc: 'Reactive REST APIs on Couchbase with Kafka retries and dead-letter queues, serving 1M+ users.',
     art: 'clay',
   },
 ];
@@ -104,13 +104,23 @@ export const experience = [
     period: 'Feb 01 2026 - Nov 20 2026',
     summary:
       'Full-stack with Python, Java, TypeScript, Lit, Azure and SQL. Building AI agent infrastructure.',
-    tags: ['Python', 'Azure', 'MCP', 'AI Agents', 'OpenTelemetry', 'Redis'],
+    tags: [
+      'Python',
+      'Azure',
+      'MCP',
+      'AI Agents',
+      'OpenTelemetry',
+      'Redis',
+      'Terraform',
+      'Kubernetes',
+      'CI/CD',
+    ],
     highlights: [
-      'Built an Azure-based Python FastMCP gateway that exposes registered agent tools via tools/list and tools/call through JSON-RPC 2.0 and REST APIs, with JWT and audience verification, request validation, timeouts, and standardized error handling. Added Redis and in-memory caching for an Azure Storage-backed registry to improve agent discovery and routing.',
-      'Drove production readiness on Azure by integrating OpenTelemetry tracing, logging, and alerting into a FastAPI application for SLA/SLO compliance, with telemetry export (trace correlation, export-health monitoring, configurable async-queue circuit breaker) and an OTEL collector exporting to Datadog and Prometheus.',
-      'Automated CI/CD pipelines using GitHub Actions and GitLab with environment-specific reusable components, integrating HashiCorp Vault, Wiz, Black Duck, and Checkmarx, and deploying services on Azure Kubernetes using Helm charts and pre- and post-deployment tests.',
-      'Provisioned Azure infrastructure (AKS, Storage, Redis) as code with reusable Terraform modules in GitLab, cutting environment setup time by 20% and eliminating config drift across environments.',
-      'Obfuscated 10+ core LLM algorithms using Cython to secure intellectual property for a private SaaS deployment, keeping latency within 3% of the Python baseline.',
+      'Built a Python MCP gateway on Azure with FastMCP, exposing 10+ registered agent tools via tools/list and tools/call over JSON-RPC 2.0 and REST, secured with JWT and audience verification, request validation, timeouts, and standardized error handling. Added Redis and in-memory caching over the Azure Storage-backed tool registry, halving tool-discovery latency (20 ms to 10 ms) and cutting errors from repeated storage calls.',
+      'Drove production readiness for 2 FastAPI services on Azure by integrating OpenTelemetry tracing, logging, and alerting, exported through an OTel Collector to Datadog and Prometheus. Trace-log correlation cut average debugging time by 25% (2 to 1.5 hrs), while export-health monitoring and an async export queue with a configurable circuit breaker kept telemetry off the latency path of LLM agent calls.',
+      'Automated CI/CD pipelines for 3 services in GitHub Actions and GitLab with environment-specific reusable components (unit tests, integration tests, MR/dev/staging stages), integrating HashiCorp Vault, Wiz, Black Duck, and Checkmarx, and deploying to Azure Kubernetes Service with Helm charts and pre- and post-deployment tests. Cut deployment time by 35% (20 to 13 min), caught security issues in the dev pipeline before release, and the reusable components were adopted as a standard across PTC teams.',
+      'Provisioned Azure infrastructure (Azure Storage, Redis, Roles) as code with reusable Terraform modules in GitLab for 3 environments, cutting environment setup from ~2 hrs to 15 min and eliminating config drift.',
+      'Obfuscated 10+ core LLM algorithms with Cython to protect intellectual property for a private SaaS deployment, keeping latency within 3% of the Python baseline.',
     ],
   },
   {
@@ -119,21 +129,32 @@ export const experience = [
     period: 'Aug 28 2023 - Jan 31 2026',
     summary:
       'Worked on a manufacturing production management tool and built the Requirement Assistant AI tool end to end, from web components to Backend services using OpenAI LLMs.',
-    tags: ['Java', 'Lit', 'TypeScript', 'FastAPI', 'LLM', 'LangChain', 'SaaS'],
+    tags: [
+      'Java',
+      'Lit',
+      'TypeScript',
+      'FastAPI',
+      'LLM',
+      'LangChain',
+      'SaaS',
+      'Spring Boot',
+      'Playwright',
+      'Jenkins',
+    ],
     highlights: [
-      'Designed and developed localized, WAI-ARIA-compliant TypeScript and Lit web components for the Requirement Assistant (RA) AI tool in a software project management application, increasing accessibility by 50%.',
-      'Improved test coverage for the RA tool from 30% to 80% with Playwright, JUnit, Pytest, and containerized integration tests with GitHub Copilot, Claude, and LLM-driven prompt engineering.',
-      'Developed the RA AI tool plugin using Java, OOP, Spring Boot, REST APIs, Gradle, OAuth2/JWT, Tomcat, and Postgres to mediate communication between the web component and backend LLM services, improving request processing throughput by 25%.',
-      'Secured the RA AI tool plugin with Spring Security (OAuth2/JWT) and token rotation policies, reducing unauthorized requests by 15%.',
-      'Co-developed a FastAPI application using LangChain and OpenAI LLMs to evaluate/rewrite software requirements as per INCOSE standards, reducing token costs by 25% and improving F1 score by 22% through prompt optimization.',
-      'Integrated an API in the RA plugin to send API metadata to Snowflake for faster failure triage.',
-      'Optimized stored procedures in a MySQL database, improving the GET API performance by 30%.',
-      'Utilizing ThingWorx, JavaScript, and Spring Boot, developed features for users to track and analyze site production cycles.',
-      'Enhanced the stability of system tests on an Azure deployment, reducing the weekly failure rate by 50%.',
-      'Automated the detection of old Maven dependencies in 6 microservices with Jenkins, reducing security threats by 20%.',
-      'Configured Jenkins pipelines to attach visualized TestNG system test reports, optimizing failure analysis by 25%.',
-      'Wrote a script to create weeks of sample production data for Dev/QA testing and feature R&D.',
-      'Worked on shell scripts to fetch updates from the git repository and build the interdependent microservices sequentially.',
+      'Engineered a Java middleware plugin inside Codebeamer that routed requests from an embedded iframe widget to a Python FastAPI LLM backend, with OAuth2/JWT token rotation and PostgreSQL persistence, serving 1,000+ users daily.',
+      'Co-developed a FastAPI application using LangChain and OpenAI LLMs to evaluate and rewrite requirements against INCOSE standards; owned prompt-injection detection and prompt optimization, cutting token costs by 15% and raising F1 score by 21%.',
+      'Raised Requirement Assistant (RA) test coverage from 30% to 80% across 3 services with 100+ Playwright, JUnit, Pytest, and containerized integration tests, cutting bugs per sprint by ~10%.',
+      'Saved ~6 hrs per user story using GitHub Copilot and Claude Code for test creation, validating generated code through peer review and automated testing.',
+      'Built localized, WAI-ARIA-compliant TypeScript/Lit web components for the RA AI tool, reducing accessibility violations from 30+ to under 10.',
+      'Secured the RA plugin with Spring Security (OAuth2/JWT) and token rotation policies, blocking requests with expired or invalid tokens.',
+      'Rewrote MySQL stored procedures to consolidate joins and drop redundant calls, cutting GET REST API latency by 33% (1.5 s to 1 s).',
+      'Built an API in the RA plugin that sends API metadata to Snowflake, speeding failure triage.',
+      'Stabilized system tests on an Azure deployment, cutting the weekly failure rate by 50%.',
+      'Automated outdated Maven dependency detection across 6 microservices in Jenkins, flagging vulnerable libraries before release.',
+      'Configured Jenkins pipelines to attach visual TestNG system test reports, so engineers can pinpoint failures without raw logs.',
+      'Developed 4 Spring Boot and ThingWorx microservices letting users track and analyze production cycles across 5+ customer sites.',
+      'Wrote scripts that generate weeks of production data for Dev/QA testing, and shell scripts that build interdependent microservices in dependency order.',
     ],
   },
   {
@@ -142,12 +163,12 @@ export const experience = [
     period: 'Oct 01 2020 - Aug 06 2021',
     summary:
       'Led event-driven messaging with Kafka, shaped Agile stories with clients and architects, and mentored a team of six.',
-    tags: ['Java', 'Spring WebFlux', 'Kafka', 'Spring Cloud', 'Agile'],
+    tags: ['Java', 'Spring WebFlux', 'Kafka', 'Spring Cloud', 'Agile', 'Couchbase'],
     highlights: [
-      'Worked closely with clients and architects to formulate Agile stories, reducing rework by 40%.',
-      'Implemented Kafka with the Spring Cloud Streams API and a retry mechanism to improve microservice reliability by 30%.',
-      'Optimized Couchbase N1QL queries with composite indexes, improving lookup by 25% across 5 high-traffic REST endpoints.',
-      'Mentored and trained 6 employees.',
+      'Partnered with client stakeholders and architects to turn business requirements into Agile user stories with clear acceptance criteria, reducing rework during development sprints.',
+      'Implemented event-driven Kafka messaging with Spring Cloud Stream for a learning platform serving 1M+ users, using retries and dead-letter queues to isolate failed events without blocking downstream consumers.',
+      'Optimized Couchbase N1QL queries with composite indexes across 5 high-traffic REST endpoints on the 1M+ user platform.',
+      "Mentored and trained 6 engineers on the team's reactive Java stack and engineering practices, helping them ramp up and contribute to production code.",
     ],
   },
   {
@@ -156,13 +177,22 @@ export const experience = [
     period: 'Jul 05 2018 - Sep 30 2020',
     summary:
       'Backend engineer for a learning platform, building reactive REST APIs with Java, Spring Boot and NoSQL.',
-    tags: ['Java', 'Spring Boot', 'Spring WebFlux', 'Couchbase', 'Microservices', 'REST'],
+    tags: [
+      'Java',
+      'Spring Boot',
+      'Spring WebFlux',
+      'Couchbase',
+      'Microservices',
+      'REST',
+      'Kafka',
+      'JUnit',
+    ],
     highlights: [
-      'Developed REST APIs for a learning platform using Java, Spring Boot, Spring WebFlux (Reactive Streams), Kafka, and the Couchbase NoSQL database; added unit tests with JUnit, Mockito, and StepVerifier, improving code quality by 35% and test coverage by 40%.',
-      'Ensured product security with SonarQube, reducing code vulnerabilities by 30%.',
-      'Analysed JProfiler and JMeter reports to improve REST API performance by 35%, reaching sub-100 ms response times.',
-      'Pioneered 90% of the consumer contracts using Spring Cloud Contracts, reducing early requirement gaps by 20%.',
-      'Delivered 25% of priority features and enhancements and resolved 30% of high-severity production issues for the product v1 launch, consistently meeting sprint goals.',
+      'Developed 3 reactive REST microservices for a learning platform serving 1M+ users with Java, Spring Boot, Spring WebFlux (Reactive Streams), Kafka, and Couchbase, raising test coverage from 60% to 93% with JUnit, Mockito, and StepVerifier.',
+      'Raised SonarQube maintainability rating from C to A across 3 Java microservices by resolving 100+ code smells and security vulnerabilities.',
+      'Profiled REST APIs with JProfiler and load-tested with JMeter, improving response times by 35% to under 100 ms.',
+      "Authored 90% of the team's consumer-driven contracts with Spring Cloud Contract, catching breaking API changes before integration.",
+      "Delivered 25% of priority features and resolved 30% of high-severity production issues for the product's v1 release, consistently meeting sprint goals.",
     ],
   },
 ];
